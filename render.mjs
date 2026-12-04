@@ -52,6 +52,32 @@ try {
   await page.evaluateHandle('document.fonts.ready');
   await new Promise(r => setTimeout(r, 2000));
 
+  // Paint decorative text (.deco: prompts, hashes, icons) as images, so the PDF
+  // text layer holds only real content and resume parsers read it cleanly.
+  await page.evaluate(() => {
+    const SCALE = 6;
+    const pad = 6; // icon glyphs overflow their advance width
+    for (const el of document.querySelectorAll('.deco')) {
+      const text = el.textContent;
+      const { width, height } = el.getBoundingClientRect();
+      if (!text.trim() || !width) continue;
+      const cs = getComputedStyle(el);
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = Math.ceil((width + pad) * SCALE);
+      canvas.height = Math.ceil((height + pad) * SCALE);
+      ctx.scale(SCALE, SCALE);
+      ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      ctx.fillStyle = cs.color;
+      const { fontBoundingBoxAscent: up, fontBoundingBoxDescent: down } = ctx.measureText(text);
+      ctx.fillText(text, 0, pad / 2 + (height - up - down) / 2 + up);
+      canvas.style.cssText = `position:absolute;left:0;top:${-pad / 2}px;width:${width + pad}px;height:${height + pad}px;max-width:none;visibility:visible`;
+      el.style.position = 'relative';
+      el.style.visibility = 'hidden';
+      el.append(canvas);
+    }
+  });
+
   await page.pdf({
     path: './cv.pdf',
     format: 'A4',
