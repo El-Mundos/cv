@@ -348,16 +348,16 @@ h2 { font-weight:700; text-transform:uppercase; }
       <div class="prompt" aria-hidden="true"><div class="p-seg p-duration"><span class="deco" aria-hidden="true">󰪢 0s</span></div><div class="p-seg p-dir"><span class="deco" aria-hidden="true">󰉋 → ~/career</span></div><div class="p-char"><span class="deco" aria-hidden="true"> </span></div><span class="p-cmd"><span class="deco" aria-hidden="true" style="color:var(--blue)">git log</span> <span class="deco" aria-hidden="true" style="color:var(--green)">--oneline --graph</span></span></div>
       <div class="job">
         <div class="git-line"><span class="deco" aria-hidden="true" style="color:var(--overlay0)">*</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">a7f3c2e</span> <h3>Freelance Software Developer | <a href="https://kalostech.es" target="_blank">Kalos Tech</a></h3> <span class="git-date">| 2023 – Present</span></div>
-        <div class="git-body">• Built a property management ERP with automated bank reconciliation across ~220 accounts in 3 banks (FastAPI, PostgreSQL, Celery)</div>
-        <div class="git-body">• Created Kalos Cobra, a VeriFactu-compliant invoicing SaaS for Spanish freelancers and small businesses</div>
-        <div class="git-body">• Shipped live e-commerce sites for clients, including <a href="https://maisonboxer.com" target="_blank">maisonboxer.com</a> (Next.js) and Shopify stores</div>
-        <div class="git-body">• Automated browser workflows with Playwright through a client VPN</div>
-        <div class="git-body">• Run my own production servers: Debian, Traefik, Authentik, Infisical, Prometheus/Grafana, live security incident response</div>
+        <div class="git-body">• Built a property management ERP with an AI email assistant that answers from ~1,000 curated replies, live with real clients since October 2026</div>
+        <div class="git-body">• Created Kalos Cobra, a VeriFactu invoicing SaaS: 8 invoices issued, all 8 accepted by the Spanish tax agency</div>
+        <div class="git-body">• Developed 2 live client stores: <a href="https://maisonboxer.com" target="_blank">maisonboxer.com</a> (Next.js) and a Shopify store</div>
+        <div class="git-body">• Run 2 production servers with 30+ containers: Debian, Traefik, Authentik, Infisical, Prometheus/Grafana</div>
       </div>
       <div class="job">
-        <div class="git-line"><span class="deco" aria-hidden="true" style="color:var(--overlay0)">*</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">5e81c90</span> <h3>Erasmus+ Trainee (IT Support) | SOS Elettronica, Rome</h3> <span class="git-date">| Mar 2025 – Jun 2025</span></div>
-        <div class="git-body">• Repaired computers and Macs and gave remote and on-site technical support, working in English</div>
-        <div class="git-body">• Worked on business phone systems (VoIP/PBX) and websites</div>
+        <div class="git-line"><span class="deco" aria-hidden="true" style="color:var(--overlay0)">*</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">5e81c90</span> <h3>Erasmus+ Trainee | SOS Elettronica, Rome</h3> <span class="git-date">| Mar 2025 – Jun 2025</span></div>
+        <div class="git-body">• Completed a 12-week traineeship at an IT support company, working in English</div>
+        <div class="git-body">• Repaired computers and other hardware, and handled supply orders</div>
+        <div class="git-body">• Organised my own accommodation in Rome</div>
       </div>
     </div>
   </div>
@@ -370,7 +370,7 @@ h2 { font-weight:700; text-transform:uppercase; }
     <div class="win-body">
       <div class="prompt" aria-hidden="true"><div class="p-seg p-duration"><span class="deco" aria-hidden="true">󰪢 0s</span></div><div class="p-seg p-dir"><span class="deco" aria-hidden="true">󰉋 → ~</span></div><div class="p-char"><span class="deco" aria-hidden="true"> </span></div><span class="p-cmd"><span class="deco" aria-hidden="true" style="color:var(--blue)">ls -la</span> <span class="deco" aria-hidden="true" style="color:var(--green)">projects/</span></span></div>
       <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)"> 21K</span> <span class="ls-name">Kalos Cobra</span> <span class="ls-desc">— VeriFactu tax &amp; billing engine · strict PostgreSQL ledger · FastAPI · WeasyPrint</span></div>
-      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)"> 30K</span> <span class="ls-name">Property ERP</span> <span class="ls-desc">— Python · FastAPI · PostgreSQL 17 · Celery + Redis · automated banking</span></div>
+      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)"> 30K</span> <span class="ls-name">Property ERP</span> <span class="ls-desc">— Python · FastAPI · PostgreSQL 17 · AI email assistant</span></div>
       <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)"> 12K</span> <span class="ls-name">VideoVisionary</span> <span class="ls-desc">— AI video analysis SaaS (2024 – 2025) · functional beta · 2nd place at two EcoInnTech editions</span></div>
       <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">6.9K</span> <span class="ls-name">Belay</span> <span class="ls-desc">— Go container rollback controller · Docker API · multi-host health-gated deploys</span></div>
       <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">4.3K</span> <span class="ls-name"><a href="https://maisonboxer.com" target="_blank">Maison Boxer</a></span> <span class="ls-desc">— live commercial site · Next.js 16 · React 19</span></div>
