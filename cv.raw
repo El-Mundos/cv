@@ -265,6 +265,14 @@ a { color:inherit; }
 .aw { color:var(--yellow); font-weight:600; }
 .btn { font-size:7.3px; padding:2px 6px; border-color:currentColor; background:rgba(180,190,254,0.06); }
 
+/* headings and spacing that resume parsers recognise */
+.btn-row { position:relative; z-index:0; } /* painted last, so it stays after the content in the PDF */
+h2 { font-weight:700; text-transform:uppercase; }
+.win-bar-title { letter-spacing:0; }
+.win-bar-title:has(h2) { text-align:left; margin-left:6px; }
+.deco { letter-spacing:0; }
+.page { letter-spacing:-0.02em; }
+
 /* print */
 @media print {
   * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
@@ -272,6 +280,8 @@ a { color:inherit; }
   html,body { width:210mm; background:var(--crust) !important; }
   .bg { position:fixed !important; }
   .page { min-height:auto; }
+  /* a blur layer per window hides the line break before headings from parsers */
+  .win { backdrop-filter:none; -webkit-backdrop-filter:none; }
 }
 </style>
 </head>
@@ -306,6 +316,8 @@ a { color:inherit; }
           <div><span class="deco" aria-hidden="true" style="color:var(--yellow)">&#xf0e0;</span> <span class="ff-key" style="color:var(--yellow)">Email:</span> <span class="ff-val"><a href="mailto:sergio.hernandez@kalostech.es" target="_blank">sergio.hernandez@kalostech.es</a></span></div>
           <div><span class="deco" aria-hidden="true" style="color:var(--peach)">&#xf095;</span> <span class="ff-key" style="color:var(--peach)">Phone:</span> <span class="ff-val">+34 623 81 86 85</span></div>
           <div><span class="deco" aria-hidden="true" style="color:var(--sky)">&#xf0c1;</span> <span class="ff-key" style="color:var(--sky)">Website:</span> <span class="ff-val"><a href="https://kalostech.es" target="_blank">kalostech.es</a></span></div>
+          <div><span class="deco" aria-hidden="true" style="color:var(--blue)">&#xf09b;</span> <span class="ff-key" style="color:var(--blue)">GitHub:</span> <span class="ff-val"><a href="https://github.com/El-Mundos" target="_blank">github.com/El-Mundos</a></span></div>
+          <div><span class="deco" aria-hidden="true" style="color:var(--sapphire)">&#xf08c;</span> <span class="ff-key" style="color:var(--sapphire)">LinkedIn:</span> <span class="ff-val"><a href="https://www.linkedin.com/in/sergio-tabernero/" target="_blank">linkedin.com/in/sergio-tabernero</a></span></div>
           <div class="rule" style="background:var(--sky)"></div>
           <div><span class="deco" aria-hidden="true" style="color:var(--peach)">&#xf013;</span> <span class="ff-key" style="color:var(--peach)">Role:</span> <span class="ff-val">Freelance Developer at Kalos Tech · DAM Student</span></div>
           <div><span class="deco" aria-hidden="true" style="color:var(--teal)">&#xf1fd;</span> <span class="ff-key" style="color:var(--teal)">English:</span> <span class="ff-val">C1 certified · C2 proficiency</span></div>
@@ -323,7 +335,7 @@ a { color:inherit; }
       <div class="win-bar-title"><h2>Summary</h2></div>
     </div>
     <div class="win-body">
-<div class="prompt" aria-hidden="true"><div class="p-seg p-duration"><span class="deco" aria-hidden="true">󰪢 0s</span></div><div class="p-seg p-dir"><span class="deco" aria-hidden="true">󰉋 → ~</span></div><div class="p-char"><span class="deco" aria-hidden="true"> </span></div><span class="p-cmd"><span class="deco" aria-hidden="true" style="color:var(--blue)">echo</span> <span class="deco" aria-hidden="true" style="color:var(--green)">$APPROACH</span></span></div>
+      <div class="prompt" aria-hidden="true"><div class="p-seg p-duration"><span class="deco" aria-hidden="true">󰪢 0s</span></div><div class="p-seg p-dir"><span class="deco" aria-hidden="true">󰉋 → ~</span></div><div class="p-char"><span class="deco" aria-hidden="true"> </span></div><span class="p-cmd"><span class="deco" aria-hidden="true" style="color:var(--blue)">echo</span> <span class="deco" aria-hidden="true" style="color:var(--green)">$APPROACH</span></span></div>
       <p>Writing code since 12, professionally freelancing since 2023. Systems programmer and full-stack developer across the stack: Rust/Tokio async services, Linux internals, FastAPI backends, React frontends. Run production infra, respond to real security incidents, ship client software handling real data.</p>
     </div>
   </div>
@@ -334,34 +346,19 @@ a { color:inherit; }
       <div class="win-bar-title"><h2>Experience</h2></div>
     </div>
     <div class="win-body">
-<div class="prompt" aria-hidden="true"><div class="p-seg p-duration"><span class="deco" aria-hidden="true">󰪢 0s</span></div><div class="p-seg p-dir"><span class="deco" aria-hidden="true">󰉋 → ~/career</span></div><div class="p-char"><span class="deco" aria-hidden="true"> </span></div><span class="p-cmd"><span class="deco" aria-hidden="true" style="color:var(--blue)">git log</span> <span class="deco" aria-hidden="true" style="color:var(--green)">--oneline --graph</span></span></div>
+      <div class="prompt" aria-hidden="true"><div class="p-seg p-duration"><span class="deco" aria-hidden="true">󰪢 0s</span></div><div class="p-seg p-dir"><span class="deco" aria-hidden="true">󰉋 → ~/career</span></div><div class="p-char"><span class="deco" aria-hidden="true"> </span></div><span class="p-cmd"><span class="deco" aria-hidden="true" style="color:var(--blue)">git log</span> <span class="deco" aria-hidden="true" style="color:var(--green)">--oneline --graph</span></span></div>
       <div class="job">
-        <div class="git-line"><span class="deco" aria-hidden="true" style="color:var(--overlay0)">*</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">a7f3c2e</span> <h3>Freelance Software Developer — Kalos Tech</h3> <span class="git-date">2023 – Present</span></div>
-        <div class="git-body">My own brand (<a href="https://kalostech.es" target="_blank">kalostech.es</a>), registered as self-employed since June 2026 · property management ERP with automated banking across ~220 accounts in 3 banks · Kalos Cobra, my VeriFactu invoicing SaaS · live e-commerce (<a href="https://maisonboxer.com" target="_blank">maisonboxer.com</a>) · Playwright scrapers via client VPN</div>
+        <div class="git-line"><span class="deco" aria-hidden="true" style="color:var(--overlay0)">*</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">a7f3c2e</span> <h3>Freelance Software Developer | <a href="https://kalostech.es" target="_blank">Kalos Tech</a></h3> <span class="git-date">| 2023 – Present</span></div>
+        <div class="git-body">• Built a property management ERP with automated bank reconciliation across ~220 accounts in 3 banks (FastAPI, PostgreSQL, Celery)</div>
+        <div class="git-body">• Created Kalos Cobra, a VeriFactu-compliant invoicing SaaS for Spanish freelancers and small businesses</div>
+        <div class="git-body">• Shipped live e-commerce sites for clients, including <a href="https://maisonboxer.com" target="_blank">maisonboxer.com</a> (Next.js) and Shopify stores</div>
+        <div class="git-body">• Automated browser workflows with Playwright through a client VPN</div>
+        <div class="git-body">• Run my own production servers: Debian, Traefik, Authentik, Infisical, Prometheus/Grafana, live security incident response</div>
       </div>
       <div class="job">
-        <div class="git-line"><span class="deco" aria-hidden="true" style="color:var(--overlay0)">*</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">5e81c90</span> <h3>Erasmus+ Trainee — SOS Elettronica, Rome</h3> <span class="git-date">Mar 2025 – Jun 2025</span></div>
-        <div class="git-body">IT support company: computer and Mac repair, remote and on-site support, VoIP/PBX phone systems, websites · worked day to day in English</div>
-      </div>
-      <div class="job">
-        <div class="git-line"><span class="deco" aria-hidden="true" style="color:var(--overlay0)">*</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">f12d9a1</span> <h3>Self-hosted production infrastructure</h3> <span class="git-date">2023 – Present</span></div>
-        <div class="git-body">Debian 13 · Traefik v3 · Authentik · Infisical · Prometheus/Grafana · authored Belay (Go container rollback engine) &amp; Anchor (Go secrets reconciler) · live security incident response</div>
-      </div>
-      <div class="job">
-        <div class="git-line"><span class="deco" aria-hidden="true" style="color:var(--overlay0)">*</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">3d91ab7</span> <h3><a href="https://github.com/LargeModGames/spotatui" target="_blank">Open source: spotatui</a> — Rust / Tokio async</h3> <span class="git-date">2025 – 2026</span></div>
-        <div class="git-body">Resolved async runtime bugs in Tokio audio playback pipeline · MPRIS D-Bus state synchronization &amp; album art caching · 3 merged upstream PRs (#82, #85, #86)</div>
-      </div>
-      <div class="job">
-        <div class="git-line"><span class="deco" aria-hidden="true" style="color:var(--overlay0)">*</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">7c20d5b</span> <h3>Open source: Auto Profile Picture — Thunderbird add-on</h3> <span class="git-date">2026</span></div>
-        <div class="git-body">My improvements were merged upstream in v2.6.0, with credit</div>
-      </div>
-      <div class="job">
-        <div class="git-line"><span class="deco" aria-hidden="true" style="color:var(--overlay0)">*</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">9c44f1d</span> <h3>VideoVisionary — AI video analysis SaaS</h3> <span class="git-date">2024 – 2025</span></div>
-        <div class="git-body">AI-powered video analysis platform · functional beta · 2nd place at the EcoInnTech Business Awards 2024 and 2025</div>
-      </div>
-      <div class="job">
-        <div class="git-line"><span class="deco" aria-hidden="true" style="color:var(--overlay0)">*</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">2b8e05c</span> <h3>Hyprion — Rust DE layer for Hyprland</h3> <span class="git-date">2025 – 2026</span></div>
-        <div class="git-body">Modular Rust 2024 daemon · Unix socket IPC · NDJSON pub/sub architecture · Plymouth boot integration</div>
+        <div class="git-line"><span class="deco" aria-hidden="true" style="color:var(--overlay0)">*</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">5e81c90</span> <h3>Erasmus+ Trainee (IT Support) | SOS Elettronica, Rome</h3> <span class="git-date">| Mar 2025 – Jun 2025</span></div>
+        <div class="git-body">• Repaired computers and Macs and gave remote and on-site technical support, working in English</div>
+        <div class="git-body">• Worked on business phone systems (VoIP/PBX) and websites</div>
       </div>
     </div>
   </div>
@@ -372,14 +369,18 @@ a { color:inherit; }
       <div class="win-bar-title"><h2>Projects</h2></div>
     </div>
     <div class="win-body">
-<div class="prompt" aria-hidden="true"><div class="p-seg p-duration"><span class="deco" aria-hidden="true">󰪢 0s</span></div><div class="p-seg p-dir"><span class="deco" aria-hidden="true">󰉋 → ~</span></div><div class="p-char"><span class="deco" aria-hidden="true"> </span></div><span class="p-cmd"><span class="deco" aria-hidden="true" style="color:var(--blue)">ls -la</span> <span class="deco" aria-hidden="true" style="color:var(--green)">projects/</span></span></div>
-      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)"> 21K</span> <span class="ls-name">kalos-cobra</span> <span class="ls-desc">VeriFactu tax &amp; billing engine · strict PostgreSQL ledger · FastAPI · WeasyPrint</span></div>
-      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)"> 30K</span> <span class="ls-name">property-erp</span> <span class="ls-desc">Property management ERP · FastAPI · PostgreSQL 17 · Celery + Redis · automated banking</span></div>
-      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">6.9K</span> <span class="ls-name">belay</span> <span class="ls-desc">Go container rollback controller · Docker API · multi-host health-gated deploys</span></div>
-      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">4.3K</span> <span class="ls-name"><a href="https://maisonboxer.com" target="_blank">maisonboxer-web</a></span> <span class="ls-desc">Live commercial site · Next.js 16 · React 19</span></div>
-      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">3.1K</span> <span class="ls-name">anchor</span> <span class="ls-desc">Go secrets reconciler · Infisical · SHA hashing · idempotent restarts</span></div>
-      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">2.3K</span> <span class="ls-name">nvim-sfml</span> <span class="ls-desc">Pure Lua Neovim plugin · custom AST parser (1.4k LOC) · static linter from grammar</span></div>
-      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)"> 644</span> <span class="ls-name">aerox_fix</span> <span class="ls-desc">Userspace C daemon · /dev/uinput &amp; ioctl (EVIOCGRAB) input debouncer · systemd</span></div>
+      <div class="prompt" aria-hidden="true"><div class="p-seg p-duration"><span class="deco" aria-hidden="true">󰪢 0s</span></div><div class="p-seg p-dir"><span class="deco" aria-hidden="true">󰉋 → ~</span></div><div class="p-char"><span class="deco" aria-hidden="true"> </span></div><span class="p-cmd"><span class="deco" aria-hidden="true" style="color:var(--blue)">ls -la</span> <span class="deco" aria-hidden="true" style="color:var(--green)">projects/</span></span></div>
+      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)"> 21K</span> <span class="ls-name">Kalos Cobra</span> <span class="ls-desc">— VeriFactu tax &amp; billing engine · strict PostgreSQL ledger · FastAPI · WeasyPrint</span></div>
+      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)"> 30K</span> <span class="ls-name">Property ERP</span> <span class="ls-desc">— Python · FastAPI · PostgreSQL 17 · Celery + Redis · automated banking</span></div>
+      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)"> 12K</span> <span class="ls-name">VideoVisionary</span> <span class="ls-desc">— AI video analysis SaaS (2024 – 2025) · functional beta · 2nd place at two EcoInnTech editions</span></div>
+      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">6.9K</span> <span class="ls-name">Belay</span> <span class="ls-desc">— Go container rollback controller · Docker API · multi-host health-gated deploys</span></div>
+      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">4.3K</span> <span class="ls-name"><a href="https://maisonboxer.com" target="_blank">Maison Boxer</a></span> <span class="ls-desc">— live commercial site · Next.js 16 · React 19</span></div>
+      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">3.1K</span> <span class="ls-name">Anchor</span> <span class="ls-desc">— Go secrets reconciler · Infisical · SHA hashing · idempotent restarts</span></div>
+      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">2.8K</span> <span class="ls-name"><a href="https://github.com/LargeModGames/spotatui" target="_blank">spotatui</a> (open source)</span> <span class="ls-desc">— 3 merged PRs (#82, #85, #86) · Rust/Tokio async playback fixes · MPRIS D-Bus sync</span></div>
+      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">2.6K</span> <span class="ls-name">Auto Profile Picture (open source)</span> <span class="ls-desc">— Thunderbird add-on · my improvements merged upstream in v2.6.0, with credit</span></div>
+      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">2.4K</span> <span class="ls-name">Hyprion</span> <span class="ls-desc">— Rust desktop layer for Hyprland · Unix socket IPC · NDJSON pub/sub · Plymouth integration</span></div>
+      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)">2.3K</span> <span class="ls-name">nvim-sfml</span> <span class="ls-desc">— pure Lua Neovim plugin · custom AST parser (1.4k LOC) · static linter from grammar</span></div>
+      <div class="ls-line"><span class="deco" aria-hidden="true" style="color:var(--mauve)">-rwxr-xr-x</span> <span class="deco" aria-hidden="true" style="color:var(--yellow)"> 644</span> <span class="ls-name">aerox_fix</span> <span class="ls-desc">— userspace C daemon · /dev/uinput &amp; ioctl (EVIOCGRAB) input debouncer · systemd</span></div>
     </div>
   </div>
 
@@ -389,11 +390,12 @@ a { color:inherit; }
       <div class="win-bar-title"><h2>Skills</h2></div>
     </div>
     <div class="win-body">
-<div class="prompt" aria-hidden="true"><div class="p-seg p-duration"><span class="deco" aria-hidden="true">󰪢 0s</span></div><div class="p-seg p-dir"><span class="deco" aria-hidden="true">󰉋 → ~</span></div><div class="p-char"><span class="deco" aria-hidden="true"> </span></div><span class="p-cmd"><span class="deco" aria-hidden="true" style="color:var(--blue)">cat</span> <span class="deco" aria-hidden="true" style="color:var(--green)">skills.toml</span></span></div>
+      <div class="prompt" aria-hidden="true"><div class="p-seg p-duration"><span class="deco" aria-hidden="true">󰪢 0s</span></div><div class="p-seg p-dir"><span class="deco" aria-hidden="true">󰉋 → ~</span></div><div class="p-char"><span class="deco" aria-hidden="true"> </span></div><span class="p-cmd"><span class="deco" aria-hidden="true" style="color:var(--blue)">cat</span> <span class="deco" aria-hidden="true" style="color:var(--green)">skills.toml</span></span></div>
       <div class="sk"><span class="toml-bracket">Programming:</span> <span class="skill-tag ">Rust</span>, <span class="skill-tag ">Go</span>, <span class="skill-tag ">Python</span>, <span class="skill-tag ">TypeScript</span>, <span class="skill-tag ">C / C++</span>, <span class="skill-tag ">Lua</span>, <span class="skill-tag ">Bash</span>, <span class="skill-tag ">SQL</span></div>
       <div class="sk"><span class="toml-bracket">Systems:</span> <span class="skill-tag mauve">Tokio async</span>, <span class="skill-tag mauve">Unix IPC</span>, <span class="skill-tag mauve">uinput / ioctl</span>, <span class="skill-tag mauve">Linux / LFS</span>, <span class="skill-tag mauve">Systemd</span></div>
       <div class="sk"><span class="toml-bracket">Backend:</span> <span class="skill-tag green">PostgreSQL</span>, <span class="skill-tag green">Redis</span>, <span class="skill-tag green">FastAPI</span>, <span class="skill-tag green">SQLAlchemy</span>, <span class="skill-tag green">Alembic</span>, <span class="skill-tag green">Docker API</span>, <span class="skill-tag green">nginx</span></div>
       <div class="sk"><span class="toml-bracket">Frontend:</span> <span class="skill-tag yellow">React 19</span>, <span class="skill-tag yellow">Next.js 16</span>, <span class="skill-tag yellow">Tailwind CSS</span></div>
+      <div class="sk"><span class="toml-bracket">Languages:</span> <span class="skill-tag">Spanish (native)</span>, <span class="skill-tag">English (C1 certified, C2 proficiency)</span></div>
     </div>
   </div>
 
@@ -403,36 +405,27 @@ a { color:inherit; }
       <div class="win-bar-title"><h2>Education</h2></div>
     </div>
     <div class="win-body">
-<div class="prompt" aria-hidden="true"><div class="p-seg p-duration"><span class="deco" aria-hidden="true">󰪢 0s</span></div><div class="p-seg p-dir"><span class="deco" aria-hidden="true">󰉋 → ~</span></div><div class="p-char"><span class="deco" aria-hidden="true"> </span></div><span class="p-cmd"><span class="deco" aria-hidden="true" style="color:var(--blue)">cat</span> <span class="deco" aria-hidden="true" style="color:var(--green)">education.md</span></span></div>
-      <div><span class="edu-deg">CFGS DAM</span> — Desarrollo de Aplicaciones Multiplataforma · IES Brianda de Mendoza <span class="git-date">2025 – Present</span></div>
-      <div><span class="edu-deg">CFGM SMR</span> — Sistemas Microinformáticos y Redes · IES Brianda de Mendoza <span class="git-date">2023 – 2025</span></div>
-      <div><span class="edu-deg">English C1</span> — Aptis ESOL Advanced, British Council · certified · C2 proficiency <span class="git-date">2025</span></div>
+      <div class="prompt" aria-hidden="true"><div class="p-seg p-duration"><span class="deco" aria-hidden="true">󰪢 0s</span></div><div class="p-seg p-dir"><span class="deco" aria-hidden="true">󰉋 → ~</span></div><div class="p-char"><span class="deco" aria-hidden="true"> </span></div><span class="p-cmd"><span class="deco" aria-hidden="true" style="color:var(--blue)">cat</span> <span class="deco" aria-hidden="true" style="color:var(--green)">education.md</span></span></div>
+      <div><span class="edu-deg">Higher Vocational Diploma (CFGS), Multiplatform Application Development (DAM)</span> | IES Brianda de Mendoza, Guadalajara <span class="git-date">| 2025 – Present</span></div>
+      <div><span class="edu-deg">Intermediate Vocational Diploma (CFGM), Microcomputer Systems and Networks (SMR)</span> | IES Brianda de Mendoza, Guadalajara <span class="git-date">| 2023 – 2025</span></div>
     </div>
   </div>
 
   <div class="win">
     <div class="win-bar">
       <div class="win-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
-      <div class="win-bar-title"><h2>Awards</h2></div>
+      <div class="win-bar-title"><h2>Awards &amp; Certifications</h2></div>
     </div>
     <div class="win-body">
-<div class="prompt" aria-hidden="true"><div class="p-seg p-duration"><span class="deco" aria-hidden="true">󰪢 0s</span></div><div class="p-seg p-dir"><span class="deco" aria-hidden="true">󰉋 → ~</span></div><div class="p-char"><span class="deco" aria-hidden="true"> </span></div><span class="p-cmd"><span class="deco" aria-hidden="true" style="color:var(--blue)">cat</span> <span class="deco" aria-hidden="true" style="color:var(--green)">awards.md</span></span></div>
+      <div class="prompt" aria-hidden="true"><div class="p-seg p-duration"><span class="deco" aria-hidden="true">󰪢 0s</span></div><div class="p-seg p-dir"><span class="deco" aria-hidden="true">󰉋 → ~</span></div><div class="p-char"><span class="deco" aria-hidden="true"> </span></div><span class="p-cmd"><span class="deco" aria-hidden="true" style="color:var(--blue)">cat</span> <span class="deco" aria-hidden="true" style="color:var(--green)">awards.md</span></span></div>
       <div><span class="deco" aria-hidden="true">🏅</span> <span class="aw">EcoInnTech Business Awards 2026</span> — Finalist (top 12) · Kalos Cobra</div>
       <div><span class="deco" aria-hidden="true">🏆</span> <span class="aw">EcoInnTech Business Awards 2025</span> — 2nd place · VideoVisionary</div>
       <div><span class="deco" aria-hidden="true">🏆</span> <span class="aw">EcoInnTech Business Awards 2024</span> — 2nd place · VideoVisionary</div>
       <div><span class="deco" aria-hidden="true">🥉</span> <span class="aw">CiberGU 2024 Hackathon</span> — 3rd place · VideoVisionary · INCIBE</div>
+      <div><span class="deco" aria-hidden="true">📜</span> <span class="aw">Aptis ESOL Advanced, English C1</span> — British Council · 2025</div>
     </div>
   </div>
-
-  <div class="win">
-    <div class="win-bar">
-      <div class="win-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
-      <div class="win-bar-title"><h2>Links</h2></div>
-    </div>
-    <div class="win-body">
-      <div class="btn-row"><a href="https://github.com/El-Mundos" class="btn" style="color:var(--blue)"><span class="deco" aria-hidden="true">&#xf09b;</span> github.com/El-Mundos</a> <a href="https://www.linkedin.com/in/sergio-tabernero/" class="btn" style="color:var(--sapphire)"><span class="deco" aria-hidden="true">&#xf08c;</span> linkedin.com/in/sergio-tabernero</a> <a href="https://en.malt.es/profile/sergiotabernerohernande" class="btn" style="color:var(--peach)"><span class="deco" aria-hidden="true">&#xf0ac;</span> malt.es/profile/sergiotabernerohernande</a> <a href="https://me.videovisionary.es/html" class="btn" style="color:var(--green)"><span class="deco" aria-hidden="true">&#xf0c1;</span> CV online</a> <a href="https://me.videovisionary.es/pdf" class="btn" style="color:var(--red)"><span class="deco" aria-hidden="true">&#xf1c1;</span> PDF</a> <a href="https://github.com/El-Mundos/cv" class="btn" style="color:var(--teal)"><span class="deco" aria-hidden="true">&#xf121;</span> source</a></div>
-    </div>
-  </div>
+  <div class="btn-row"><a href="https://en.malt.es/profile/sergiotabernerohernande" class="btn" style="color:var(--peach)"><span class="deco" aria-hidden="true">&#xf0ac;</span> malt.es/profile/sergiotabernerohernande</a> <a href="https://me.videovisionary.es/html" class="btn" style="color:var(--green)"><span class="deco" aria-hidden="true">&#xf0c1;</span> CV online</a> <a href="https://me.videovisionary.es/pdf" class="btn" style="color:var(--red)"><span class="deco" aria-hidden="true">&#xf1c1;</span> PDF</a> <a href="https://github.com/El-Mundos/cv" class="btn" style="color:var(--teal)"><span class="deco" aria-hidden="true">&#xf121;</span> source</a></div>
 
 </div>
 </body>
